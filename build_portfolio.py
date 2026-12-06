@@ -42,7 +42,7 @@ def short(mp4, poster, tag, lang, title, ctx, foot="1080×1920 · Approved by th
           <article class="shell">
             <div class="core">
               <div class="player-9x16">
-                <video controls playsinline preload="none" poster="../assets/{poster}" src="../assets/{mp4}"></video>
+                <video controls playsinline preload="metadata" poster="../assets/{poster}" src="../assets/{mp4}"></video>
               </div>
               <div class="vcard__body">
                 <div>
