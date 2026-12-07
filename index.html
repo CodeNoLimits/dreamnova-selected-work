@@ -46,6 +46,8 @@
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      max-width: 100%;
     }
     body {
       font-family: var(--f-body);
@@ -53,7 +55,19 @@
       line-height: 1.6;
       background: var(--bg);
       color: var(--ink);
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    .container,
+    .shell,
+    .core,
+    .featured-grid > *,
+    .long-grid > *,
+    .short-grid > *,
+    .process-grid > *,
+    .hero__specs > * {
+      min-width: 0;
+      max-width: 100%;
     }
     a { color: inherit; text-decoration: none; }
     img, video, iframe { display: block; max-width: 100%; }
@@ -646,6 +660,21 @@
     @media (max-width: 520px) {
       .nav__badge { display: none; }
       .short-grid { grid-template-columns: 1fr; }
+      .btn {
+        white-space: normal;
+        height: auto;
+        min-height: 44px;
+        padding: 10px 14px;
+        text-align: left;
+        max-width: 100%;
+      }
+      .btn__ico { flex-shrink: 0; }
+      .eyebrow {
+        white-space: normal;
+        max-width: 100%;
+        line-height: 1.45;
+      }
+      .pulse { flex-shrink: 0; }
       .hero__actions .btn { width: 100%; justify-content: space-between; }
       .cta-buttons .btn { width: 100%; justify-content: space-between; }
     }
