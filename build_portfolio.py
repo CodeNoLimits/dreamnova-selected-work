@@ -8,7 +8,7 @@ def sub(old, new, count=1):
     assert old in s, old[:80]
     s = s.replace(old, new, count)
 
-WA = "https://wa.me/972584921492?text=Hi%20David%2C%20I%20saw%20the%20DreamNova%20selected%20work%20page"
+WA = "https://dreamnova.studio/offers/#contact"  # 08/12/2026 : plus de numéro personnel sur une page envoyée aux prospects ; le bouton mène au formulaire du site
 sub("<title>Selected Work for Mike Nakh TV — DreamNova Studio</title>", "<title>Selected Work — DreamNova Studio</title>")
 sub('content="Curated long-form edits, documentary features, and vertical cutdowns prepared for Mike Nakh TV (@mikenakhtv) by DreamNova Studio."',
     'content="Selected work by DreamNova Studio: long-form YouTube edits, a 60-minute documentary, a memorial film, vertical reels and live websites."')
@@ -19,7 +19,7 @@ sub('<span class="nav__badge">FOR @MIKENAKHTV</span>', '<span class="nav__badge"
 sub('<a href="#process">72h Workflow</a>', '<a href="../luxury/" style="color:var(--gold-lt)">Luxury &amp; Horology ↗</a>\n      <a href="#sites">Websites</a>\n      <a href="#process">Workflow</a>')
 sub('''<a class="btn btn--gold btn--sm" href="https://www.instagram.com/dreamnovastudiobyamoregroup/" target="_blank" rel="noopener">
       <span>Reply on IG</span>''', f'''<a class="btn btn--gold btn--sm" href="{WA}" target="_blank" rel="noopener">
-      <span>WhatsApp</span>''')
+      <span>Start a project</span>''')
 sub('<span class="pulse"></span>Curated Video Portfolio · Prepared for Mike Nakh TV</p>', '<span class="pulse"></span>DreamNova Studio · English, French &amp; Hebrew</p>')
 sub('<h1 class="hero__title">Selected work for <em>Mike Nakh TV.</em></h1>', '<h1 class="hero__title">Real clients. <em>Real work.</em></h1>')
 s = re.sub(r'<p class="hero__sub">.*?</p>', '''<p class="hero__sub">
@@ -141,10 +141,10 @@ sub('<p class="eyebrow">04 · Built for 40–60 Min YouTube Episodes</p>', '<p c
 sub('<h2 class="h2">How We Edit Your <em>Long-Form Videos.</em></h2>', '<h2 class="h2">How We Edit <em>Your Videos.</em></h2>')
 s = re.sub(r'<h2>Let’s cut your next <em>long-form episode.</em></h2>\s*<p>.*?</p>', '''<h2>Let’s build your <em>next project.</em></h2>
             <p>
-              Send a raw Drive folder, a website you want to beat, or just a voice note. David answers personally on WhatsApp.
+              Send a raw Drive folder, a website you want to beat, or just a voice note. David answers personally.
             </p>''', s, count=1, flags=re.S)
 s = re.sub(r'<a class="btn btn--gold" href="https://www.instagram.com/dreamnovastudiobyamoregroup/"[^>]*>\s*<span>Reply on Instagram \(@dreamnovastudiobyamoregroup\)</span>',
-           f'<a class="btn btn--gold" href="{WA}" target="_blank" rel="noopener">\n                <span>WhatsApp David (+972 58-492-1492)</span>', s, count=1)
+           f'<a class="btn btn--gold" href="{WA}" target="_blank" rel="noopener">\n                <span>Start your project</span>', s, count=1)
 s = re.sub(r'<a class="btn btn--glass" href="https://wa.me/972584921492\?text=Hey[^"]*"[^>]*>\s*<span>Direct WhatsApp \(\+972 58-492-1492\)</span>',
            '<a class="btn btn--glass" href="https://www.instagram.com/dreamnovastudiobyamoregroup/" target="_blank" rel="noopener">\n                <span>Instagram @dreamnovastudiobyamoregroup</span>', s, count=1)
 sub('<span>Explore Full DreamNova Portfolio</span>', '<span>DreamNova Main Site</span>')
@@ -158,7 +158,7 @@ s = re.sub(r'<p class="hero__sub">.*?</p>', '''<p class="hero__sub">
         </p>''', s, count=1, flags=re.S)
 s = re.sub(r'<div class="hero__actions">.*?</div>', f'''<div class="hero__actions">
           <a class="btn btn--gold" href="{WA}" target="_blank" rel="noopener">
-            <span>WhatsApp David</span>
+            <span>Start your project</span>
             <span class="btn__ico">↗</span>
           </a>
           <a class="text-link" href="#long-form">See the work ↓</a>
@@ -173,7 +173,7 @@ M1, M2, M3, M4, M5 = ('    <!-- SECTION 1:', '    <!-- SECTION 2:', '    <!-- SE
                       '    <!-- SECTION 4: LIVE WEBSITES', '    <!-- SECTION 5: OUR VIDEO PROCESS -->')
 long_, docs, shorts_, sites_ = cut(M1, M2), cut(M2, M3), cut(M3, M4), cut(M4, M5)
 again = f'''    <div class="again"><p>Want this for your channel or your brand?</p>
-      <a class="btn btn--gold" href="{WA}" target="_blank" rel="noopener"><span>WhatsApp David</span><span class="btn__ico">↗</span></a>
+      <a class="btn btn--gold" href="{WA}" target="_blank" rel="noopener"><span>Start your project</span><span class="btn__ico">↗</span></a>
     </div>
 
 '''
@@ -191,7 +191,7 @@ s = re.sub(r'<nav class="nav__links" aria-label="Sections">.*?</nav>', '''<nav c
 # 4) Un seul bouton or : WhatsApp. Les autres liens deviennent sobres.
 sub('<a class="btn btn--gold btn--sm" href="https://drive.google.com/file/d/1H5q7hg7GIFa6bMQ-lVZ7xUhX7SRYy1hR/view"',
     '<a class="btn btn--glass btn--sm" href="https://drive.google.com/file/d/1H5q7hg7GIFa6bMQ-lVZ7xUhX7SRYy1hR/view"')
-s = re.sub(r'(<span>WhatsApp David \(\+972 58-492-1492\)</span>\s*<span class="btn__ico">↗</span>\s*</a>).*?</div>', r'''\1
+s = re.sub(r'(<span>Start your project \(\+972 58-492-1492\)</span>\s*<span class="btn__ico">↗</span>\s*</a>).*?</div>', r'''\1
             </div>
             <p class="cta-more"><a href="https://www.instagram.com/dreamnovastudiobyamoregroup/" target="_blank" rel="noopener">Instagram @dreamnovastudiobyamoregroup ↗</a>
               <a href="https://dreamnova-next.vercel.app/en/" target="_blank" rel="noopener">DreamNova main site ↗</a></p>''', s, count=1, flags=re.S)
