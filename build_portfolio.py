@@ -8,7 +8,7 @@ def sub(old, new, count=1):
     assert old in s, old[:80]
     s = s.replace(old, new, count)
 
-WA = "https://dreamnova.studio/offers/#contact"  # 08/12/2026 : plus de numéro personnel sur une page envoyée aux prospects ; le bouton mène au formulaire du site
+WA = "https://dreamnova.studio/en/offers/#contact"  # 08/12/2026 : plus de numéro personnel sur une page envoyée aux prospects ; le bouton mène au formulaire du site
 sub("<title>Selected Work for Mike Nakh TV — DreamNova Studio</title>", "<title>Selected Work — DreamNova Studio</title>")
 sub('content="Curated long-form edits, documentary features, and vertical cutdowns prepared for Mike Nakh TV (@mikenakhtv) by DreamNova Studio."',
     'content="Selected work by DreamNova Studio: long-form YouTube edits, a 60-minute documentary, a memorial film, vertical reels and live websites."')
