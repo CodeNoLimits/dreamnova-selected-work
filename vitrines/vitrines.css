@@ -369,7 +369,11 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 400; color: 
 }
 @media (max-width: 720px) {
   .grid-2, .hero__meta { grid-template-columns: 1fr; }
-  .topbar__in { min-height: 60px; }
+  .topbar__in { min-height: 58px; gap: 8px; }
+  .brand { font-size: 14px; gap: 8px; white-space: nowrap; }
+  .brand span { display: none; }
+  .nav-right { gap: 6px; flex-shrink: 0; }
+  .lang-switch button { padding: 4px 8px; font-size: 11px; }
   .btn { width: 100%; }
-  .nav-right .btn--sm { width: auto; }
+  .nav-right .btn--sm { width: auto; white-space: nowrap; padding: 7px 12px; font-size: 12px; }
 }
