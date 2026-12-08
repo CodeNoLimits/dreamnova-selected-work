@@ -150,6 +150,90 @@ s = re.sub(r'<a class="btn btn--glass" href="https://wa.me/972584921492\?text=He
 sub('<span>Explore Full DreamNova Portfolio</span>', '<span>DreamNova Main Site</span>')
 sub('© 2026 DreamNova Studio · David Amor · Prepared exclusively for Mike Nakh TV (@mikenakhtv)', '© 2026 DreamNova Studio · David Amor')
 sub('dreamnova-next.vercel.app/en/portfolio ↗', 'dreamnova-next.vercel.app ↗')
+# ── Modernisation du 08/12/2026 (demande de David) : palette sobre (noir, crème, un seul or),
+#    preuve d'abord, une seule action (WhatsApp) répétée, ordre pensé pour le prospect. Aucun fait ajouté.
+# 1) Héros : une accroche, une phrase, un bouton.
+s = re.sub(r'<p class="hero__sub">.*?</p>', '''<p class="hero__sub">
+          Long-form YouTube episodes, a 60-minute documentary, vertical reels in three languages and live websites. Press play right here.
+        </p>''', s, count=1, flags=re.S)
+s = re.sub(r'<div class="hero__actions">.*?</div>', f'''<div class="hero__actions">
+          <a class="btn btn--gold" href="{WA}" target="_blank" rel="noopener">
+            <span>WhatsApp David</span>
+            <span class="btn__ico">↗</span>
+          </a>
+          <a class="text-link" href="#long-form">See the work ↓</a>
+        </div>''', s, count=1, flags=re.S)
+# 2) Les chiffres du héros descendent dans « Workflow » : le premier écran ne porte qu'une idée.
+m = re.search(r'\n\s*<div class="hero__specs">.*?</div>\n\s*</div>\n(?=\s*</div>\n\s*</section>)', s, flags=re.S)
+specs = m.group(0); s = s.replace(specs, "\n", 1)
+sub('        <div class="process-grid">', specs.strip("\n") + "\n\n        <div class=\"process-grid\">")
+# 3) Ordre des preuves pour le prospect (créateurs, entreprises) : long, reels, sites, films.
+cut = lambda a, b: s[s.index(a):s.index(b)]
+M1, M2, M3, M4, M5 = ('    <!-- SECTION 1:', '    <!-- SECTION 2:', '    <!-- SECTION 3:',
+                      '    <!-- SECTION 4: LIVE WEBSITES', '    <!-- SECTION 5: OUR VIDEO PROCESS -->')
+long_, docs, shorts_, sites_ = cut(M1, M2), cut(M2, M3), cut(M3, M4), cut(M4, M5)
+again = f'''    <div class="again"><p>Want this for your channel or your brand?</p>
+      <a class="btn btn--gold" href="{WA}" target="_blank" rel="noopener"><span>WhatsApp David</span><span class="btn__ico">↗</span></a>
+    </div>
+
+'''
+s = s[:s.index(M1)] + long_ + shorts_ + again + sites_ + docs + s[s.index(M5):]
+for old, new in [("02 · 1-Hour", "04 · 1-Hour"), ("03 · High-Retention", "02 · High-Retention"), ("04 · Websites", "03 · Websites")]:
+    sub(old, new)
+s = re.sub(r'<nav class="nav__links" aria-label="Sections">.*?</nav>', '''<nav class="nav__links" aria-label="Sections">
+      <a href="#long-form">Long-Form</a>
+      <a href="#shorts">Reels</a>
+      <a href="#sites">Websites</a>
+      <a href="#documentaries">Films</a>
+      <a href="../luxury/">Luxury ↗</a>
+      <a href="#process">Workflow</a>
+    </nav>''', s, count=1, flags=re.S)
+# 4) Un seul bouton or : WhatsApp. Les autres liens deviennent sobres.
+sub('<a class="btn btn--gold btn--sm" href="https://drive.google.com/file/d/1H5q7hg7GIFa6bMQ-lVZ7xUhX7SRYy1hR/view"',
+    '<a class="btn btn--glass btn--sm" href="https://drive.google.com/file/d/1H5q7hg7GIFa6bMQ-lVZ7xUhX7SRYy1hR/view"')
+s = re.sub(r'(<span>WhatsApp David \(\+972 58-492-1492\)</span>\s*<span class="btn__ico">↗</span>\s*</a>).*?</div>', r'''\1
+            </div>
+            <p class="cta-more"><a href="https://www.instagram.com/dreamnovastudiobyamoregroup/" target="_blank" rel="noopener">Instagram @dreamnovastudiobyamoregroup ↗</a>
+              <a href="https://dreamnova-next.vercel.app/en/" target="_blank" rel="noopener">DreamNova main site ↗</a></p>''', s, count=1, flags=re.S)
+sub('<span class="nav__badge">SELECTED WORK</span>', '')
+# 5) Palette sobre, couche commune sur les vignettes (couleur rendue au survol et à la lecture).
+sub('  </style>', '''
+    /* ── Sobre (08/12/2026) ── */
+    .hero { padding-top: clamp(104px, 13vw, 150px); padding-bottom: clamp(40px, 6vw, 80px); }
+    .hero__bg { background: radial-gradient(50% 60% at 78% 10%, rgba(212,175,55,.10), transparent 70%), var(--bg); }
+    .hero__title em, .h2 em, .cta-box h2 em { background: none; color: var(--gold-lt); }
+    .hero__sub { color: var(--mute); max-width: 52ch; }
+    .hero__actions { align-items: center; gap: 22px; }
+    .text-link, .cta-more a { color: var(--ink); font-weight: 600; font-size: 15px; border-bottom: 1px solid var(--line2); padding-bottom: 2px; transition: border-color .3s; }
+    .text-link:hover, .cta-more a:hover { border-color: var(--gold-lt); }
+    .eyebrow { font: 500 12px/1.3 var(--f-body); letter-spacing: .04em; text-transform: none; color: var(--mute); background: none; box-shadow: none; padding: 0; }
+    .pulse { display: none; }
+    .tag, .tag--lang { font: 500 12px/1.3 var(--f-body); letter-spacing: .01em; text-transform: none; color: var(--dim); background: none; border: 0; padding: 0; }
+    .tag:first-child { color: var(--mute); }
+    .shell { background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02) 45%, rgba(255,255,255,.04)); }
+    .shell:hover { transform: none; }
+    .spec-item b, .hero__sub strong { color: var(--ink); }
+    .step-num { color: var(--dim); font-family: var(--f-body); font-weight: 500; letter-spacing: .04em; }
+    .deliverables-list li::before { color: var(--dim); }
+    .ext-link { color: var(--ink); }
+    .cta-box { background: linear-gradient(180deg, #100d0a, #090705); }
+    .v-cover img, .player-9x16 video:not(.is-on), .player-16x9 video:not(.is-on) { filter: saturate(.55) brightness(.78); transition: filter .5s var(--ease), transform .6s var(--ease); }
+    .v-cover:hover img, .v-cover:focus-visible img, .player-9x16 video:hover { filter: none; }
+    .v-cover__play { background: rgba(5,4,3,.72); border-color: rgba(244,239,230,.28); color: var(--ink); font-weight: 600; letter-spacing: .01em; }
+    .v-cover:hover .v-cover__play { background: var(--ink); color: #0b0907; }
+    #process .hero__specs { margin: 0 0 clamp(28px, 4vw, 48px); padding: 0 0 26px; border-top: 0; border-bottom: 1px solid var(--line2); }
+    .again { padding: clamp(40px, 6vw, 72px) var(--pad); display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: center; border-bottom: 1px solid var(--line2); }
+    .again p { font: 600 clamp(20px, 2.2vw, 28px)/1.2 var(--f-display); letter-spacing: -.02em; }
+    .cta-more { margin-top: 22px !important; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: center; }
+    .hero { border-bottom: 0; }
+    #long-form { padding-top: clamp(8px, 2vw, 24px); }
+    #long-form .sec-head { margin-bottom: clamp(20px, 3vw, 36px); }
+    @media (max-width: 760px) { #long-form .sec-lead { display: none; } }
+    @media (max-width: 520px) { .hero__actions .btn { width: auto; } .again .btn { width: 100%; justify-content: space-between; } }
+  </style>''')
+sub('</body>', '''  <script>document.addEventListener('play', e => e.target.classList.add('is-on'), true);</script>
+</body>''')
+assert s.count('btn btn--gold') == 4, s.count('btn btn--gold')  # nav, héros, relance, fin : tous WhatsApp
 assert not re.search(r"mike|nakh", s, re.I), re.findall(r".{40}(?:mike|nakh).{40}", s, re.I)
 open("portfolio/index.html", "w", encoding="utf-8").write(s)
 print("ok", len(s))
