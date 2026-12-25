@@ -229,6 +229,9 @@ p{max-width:56ch;text-wrap:pretty}
 .cinema-band .eyebrow{color:var(--brass-light);background:rgba(216,176,132,.1);border-color:rgba(216,176,132,.22)}
 .cinema-band .sec-head p{color:rgba(248,241,232,.76)}
 .studio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.ads5-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.ads5-grid .reel-meta h3{font-size:19.5px}
+.ads5-grid .reel-meta p{font-size:13.5px}
 .reel-card{display:flex;flex-direction:column}
 .reel-stage{position:relative;aspect-ratio:9/15.5;background:#0C0508;overflow:hidden}
 .reel-stage video{width:100%;height:100%;object-fit:cover}
@@ -269,8 +272,11 @@ footer{padding-block:24px 38px;border-top:1px solid var(--ring);color:var(--mute
 .reveal.in{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
 
+@media(max-width:1140px){
+  .ads5-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+}
 @media(max-width:1040px){
-  .studio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .studio-grid,.ads5-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 }
 @media(max-width:920px){
   .nav-links{display:none}
@@ -288,7 +294,7 @@ footer{padding-block:24px 38px;border-top:1px solid var(--ring);color:var(--mute
   .hero-photo img{aspect-ratio:4/3.6;max-height:310px;object-position:50% 58%}
   .hero-actions{flex-direction:column;align-items:stretch}
   .btn-primary,.btn-ghost{justify-content:center}
-  .studio-grid{grid-template-columns:1fr;max-width:400px;margin-inline:auto}
+  .studio-grid,.ads5-grid{grid-template-columns:1fr;max-width:400px;margin-inline:auto}
   .bezel,.bezel-dark{padding:6px;border-radius:24px}
   .bezel-core{border-radius:18px}
 }
@@ -308,6 +314,7 @@ footer{padding-block:24px 38px;border-top:1px solid var(--ring);color:var(--mute
     </a>
     <nav class="nav-links" aria-label="ניווט">
       <a href="#boutique" data-k="navShop">הביקור בחנות</a>
+      <a href="#campaign5" data-k="navAds5">5 סרטוני הקמפיין</a>
       <a href="#approach" data-k="navPlan">הליווי האישי</a>
       <a href="#studio" data-k="navWork">הפקות יוקרה וטבע</a>
       <a href="#demo-link" data-k="navDemo">הדגמת הזמנה</a>
@@ -337,10 +344,10 @@ footer{padding-block:24px 38px;border-top:1px solid var(--ring);color:var(--mute
           <span aria-hidden="true">·</span>
           <span data-k="brandSub">שר הפרחים · Uptown Business, בת ים</span>
         </div>
-        <p class="hero-lead" data-k="lead">אחרי הביקור אצלכם בחנות והשיחה החמה, ריכזתי עבורכם במקום אחד את הצילומים האמיתיים מהחנות שלכם לצד מבחר עבודות יוקרה וטבע של הסטודיו — כדי שתתרשמו מהרמה, מהתאורה ומהקצב שאביא לזרים של SR Flowers כבר מהשבוע הבא.</p>
+        <p class="hero-lead" data-k="lead">אחרי הביקור אצלכם בחנות והשיחה החמה, ריכזתי עבורכם במקום אחד את הצילומים האמיתיים מהחנות שלכם לצד מבחר עבודות יוקרה וטבע של הסטודיו — כדי שתתרשמו מהרמה, מהתאורה ומהקצב שאביא לצילומי הזרים של SR Flowers כבר מהשבוע הבא.</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#boutique">
-            <span data-k="ctaShop">לצפייה בצילומי החנות שלכם</span>
+          <a class="btn-primary" href="#campaign5">
+            <span data-k="ctaShop">לצפייה ב-5 סרטוני הקמפיין שלכם</span>
             <span class="orb" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span>
           </a>
           <a class="btn-ghost" href="https://sr-flowers-preview.vercel.app/" target="_blank" rel="noopener noreferrer" data-k="ctaDemo">להדגמת הזמנת זר בוואטסאפ</a>
@@ -422,6 +429,89 @@ footer{padding-block:24px 38px;border-top:1px solid var(--ring);color:var(--mute
     </div>
   </section>
 
+  <!-- 5 CUSTOM SR FLOWERS CAMPAIGN REELS (3 HE + 1 FR + 1 EN) -->
+  <section id="campaign5" class="section cinema-band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span data-k="ads5Kicker">SR FLOWERS · 5 סרטוני קמפיין חדשים</span></div>
+        <h2 data-k="ads5Title">סרטוני הקמפיין · 5 תסריטים מותאמים אישית (עברית · צרפתית · אנגלית)</h2>
+        <p data-k="ads5Desc">חמישה סרטוני רילס אנכיים בקצב קולנועי עם קריינות אנושית חמה, מוזיקה מקורית וצילומים מתוך החנות — מוכנים לקידום אורגני וממומן באינסטגרם ובפייסבוק.</p>
+      </div>
+
+      <div class="ads5-grid">
+        <article class="reel-card reveal">
+          <div class="bezel-dark">
+            <div class="bezel-core reel-stage stage-box">
+              <video preload="metadata" data-unmute="1" playsinline poster="https://sr-flowers-preview.vercel.app/assets/ads/sr_flowers_ad3_he_shabbat_walkin.jpg" src="https://sr-flowers-preview.vercel.app/assets/ads/sr_flowers_ad3_he_shabbat_walkin.mp4" aria-label="פרחי שבת וחג בשזירה אישית"></video>
+              <span class="reel-tag" data-k="a3Tag">עברית #1 · שבת וחג</span>
+              <button type="button" class="play-veil" aria-label="הפעלת סרטון עם סאונד"><span class="play-disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <h3 data-k="a3Title">פרחי שבת וחג בשזירה אישית</h3>
+            <p data-k="a3Desc">כניסה מזמינה לחנות ביום שישי בבוקר, בחירת פרחים טריים ועריכת שולחן שבת מואר עם פמוטי כסף וזר עשיר.</p>
+          </div>
+        </article>
+
+        <article class="reel-card reveal">
+          <div class="bezel-dark">
+            <div class="bezel-core reel-stage stage-box">
+              <video preload="metadata" data-unmute="1" playsinline poster="https://sr-flowers-preview.vercel.app/assets/ads/sr_flowers_ad4_he_romance_bridal.jpg" src="https://sr-flowers-preview.vercel.app/assets/ads/sr_flowers_ad4_he_romance_bridal.mp4" aria-label="אירועי בוטיק, מתנות וזרי כלה"></video>
+              <span class="reel-tag" data-k="a4Tag">עברית #2 · זרי כלה ואירועים</span>
+              <button type="button" class="play-veil" aria-label="הפעלת סרטון עם סאונד"><span class="play-disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <h3 data-k="a4Title">אירועי בוטיק, מתנות וזרי כלה</h3>
+            <p data-k="a4Desc">הפתעה רומנטית מרגשת עם זר ורדים בגווני ורוד ולילך, בשילוב עגלת הפרחים הלבנה של החנות בבת ים.</p>
+          </div>
+        </article>
+
+        <article class="reel-card reveal">
+          <div class="bezel-dark">
+            <div class="bezel-core reel-stage stage-box">
+              <video preload="metadata" data-unmute="1" playsinline poster="https://sr-flowers-preview.vercel.app/assets/ads/sr_flowers_ad5_he_styling_express.jpg" src="https://sr-flowers-preview.vercel.app/assets/ads/sr_flowers_ad5_he_styling_express.mp4" aria-label="עיצוב הבית והמשרד ומשלוח מהיר"></video>
+              <span class="reel-tag" data-k="a5Tag">עברית #3 · עיצוב ומשלוח</span>
+              <button type="button" class="play-veil" aria-label="הפעלת סרטון עם סאונד"><span class="play-disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <h3 data-k="a5Title">עיצוב הבית והמשרד · משלוח מהיר</h3>
+            <p data-k="a5Desc">סחלבים לבנים מרהיבים ועציצי קרמיקה מעוצבים למשרדים במתחם אפטאון ולבתים פרטיים, באיסוף עצמי או במשלוח מהיר.</p>
+          </div>
+        </article>
+
+        <article class="reel-card reveal">
+          <div class="bezel-dark">
+            <div class="bezel-core reel-stage stage-box">
+              <video preload="metadata" data-unmute="1" playsinline poster="https://sr-flowers-preview.vercel.app/assets/ads/sr_flowers_ad1_fr_reception_shabbat.jpg" src="https://sr-flowers-preview.vercel.app/assets/ads/sr_flowers_ad1_fr_reception_shabbat.mp4" aria-label="סרטון בצרפתית לקהל הצרפתי בבת ים"></video>
+              <span class="reel-tag" data-k="a1Tag">FRANÇAIS · BOUTIQUE</span>
+              <button type="button" class="play-veil" aria-label="הפעלת סרטון עם סאונד"><span class="play-disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <h3 data-k="a1Title">L’Art Floral &amp; Chabbat</h3>
+            <p data-k="a1Desc">פנייה ישירה לקהילה הצרפתית בבת ים ובתל אביב: ביקור אלגנטי בחנות, סחלבים לבנים וזרי אירוח לשבת.</p>
+          </div>
+        </article>
+
+        <article class="reel-card reveal">
+          <div class="bezel-dark">
+            <div class="bezel-core reel-stage stage-box">
+              <video preload="metadata" data-unmute="1" playsinline poster="https://sr-flowers-preview.vercel.app/assets/ads/sr_flowers_ad2_en_vip_bespoke_delivery.jpg" src="https://sr-flowers-preview.vercel.app/assets/ads/sr_flowers_ad2_en_vip_bespoke_delivery.mp4" aria-label="סרטון באנגלית למשלוח מתנה מהיום להיום"></video>
+              <span class="reel-tag" data-k="a2Tag">ENGLISH · VIP DELIVERY</span>
+              <button type="button" class="play-veil" aria-label="הפעלת סרטון עם סאונד"><span class="play-disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <h3 data-k="a2Title">VIP Gift &amp; Same-Day Delivery</h3>
+            <p data-k="a2Desc">מיועד למשפחות מחו״ל ולתושבים דוברי אנגלית השולחים זר יוקרתי עם שליח עד הדלת בבת ים ובגוש דן.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- PARTNERSHIP PLAN (ZERO PRICES) -->
   <section id="approach" class="section">
     <div class="wrap pillars-grid">
@@ -443,7 +533,7 @@ footer{padding-block:24px 38px;border-top:1px solid var(--ring);color:var(--mute
           <span class="pillar-num">02</span>
           <div>
             <h3 data-k="p2Title">שיווק אורגני עקבי לשבת, למתנות ולאירועים</h3>
-            <p data-k="p2Desc">נוכחות רציפה שמבליטה זרי שבת, זרי כלה, סחלבים וסידורי אירועים, ומזמינה פנייה ישירה אליכם בוואטסאפ ובטלפון.</p>
+            <p data-k="p2Desc">נוכחות רציפה שמבליטה זרי שבת, זרי כלה, סחלבים וסידורי פרחים לאירועים, ומזמינה פנייה ישירה אליכם בוואטסאפ ובטלפון.</p>
           </div>
         </div>
         <div class="pillar-item">
@@ -463,7 +553,7 @@ footer{padding-block:24px 38px;border-top:1px solid var(--ring);color:var(--mute
       <div class="sec-head reveal">
         <div class="eyebrow"><span data-k="studioKicker">מבחר עבודות הסטודיו · ללא פשרות</span></div>
         <h2 data-k="studioTitle">דיוק בפרטים הקטנים, אור וטבע</h2>
-        <p data-k="studioDesc">ארבע הפקות נבחרות של DreamNova Studio בתחומי היוקרה, הצמחייה והגינון — שמדגימות את רמת המאקרו, התאורה ותנועת המצלמה שאביא לזרים של SR Flowers.</p>
+        <p data-k="studioDesc">ארבע הפקות נבחרות של DreamNova Studio בתחומי היוקרה, הצמחייה והגינון — שמדגימות את רמת המאקרו, התאורה ותנועת המצלמה שאביא לצילומי הזרים של SR Flowers.</p>
       </div>
 
       <div class="studio-grid">
@@ -550,7 +640,7 @@ footer{padding-block:24px 38px;border-top:1px solid var(--ring);color:var(--mute
     <div class="wrap reveal">
       <div class="bezel">
         <div class="bezel-core end-core">
-          <h2 data-k="endTitle">רונן ושושנה — שמח מאוד להתחיל יחד</h2>
+          <h2 data-k="endTitle">רונן ושושנה — שמח מאוד לצאת לדרך יחד</h2>
           <p data-k="endDesc">מוזמנים לצפות בצילומים ולשתף אותי בוואטסאפ בכל מחשבה או רעיון לקראת תחילת הצילומים בשבוע הבא.</p>
           <a class="btn-cream" href="https://wa.me/972584921492" target="_blank" rel="noopener noreferrer">
             <svg width="20" height="20" aria-hidden="true"><use href="#wa-ic"/></svg>
@@ -575,6 +665,7 @@ const tr={
   title:{he:"SR Flowers · רונן ושושנה | תיק עבודות ותוכנית צמיחה — DreamNova Studio",fr:"SR Flowers · Ronen & Shoshana | Portfolio & Accompagnement — DreamNova Studio"},
   lang:{he:"מעבר לצרפתית",fr:"Passer en hébreu"},
   navShop:{he:"הביקור בחנות",fr:"Votre boutique"},
+  navAds5:{he:"5 סרטוני הקמפיין",fr:"5 Films Campagne"},
   navPlan:{he:"הליווי האישי",fr:"L’accompagnement"},
   navWork:{he:"הפקות יוקרה וטבע",fr:"Nos films"},
   navDemo:{he:"הדגמת הזמנה",fr:"Démo WhatsApp"},
@@ -582,8 +673,26 @@ const tr={
   eyebrow:{he:"במיוחד עבור רונן ושושנה · SR Flowers, בת ים",fr:"Préparé pour Ronen & Shoshana · SR Flowers, Bat Yam"},
   h1:{he:"להפוך כל זר שלכם לסיפור שמביא לקוחות חדשים",fr:"Transformer chaque bouquet en histoire qui attire de nouveaux clients"},
   brandSub:{he:"שר הפרחים · Uptown Business, בת ים",fr:"Boutique florale · Uptown Business, Bat Yam"},
-  lead:{he:"אחרי הביקור אצלכם בחנות והשיחה החמה, ריכזתי עבורכם במקום אחד את הצילומים האמיתיים מהחנות שלכם לצד מבחר עבודות יוקרה וטבע של הסטודיו — כדי שתתרשמו מהרמה, מהתאורה ומהקצב שאביא לזרים של SR Flowers כבר מהשבוע הבא.",fr:"Suite à ma visite dans votre boutique et à notre échange chaleureux, j’ai réuni ici les vraies images tournées chez vous ainsi qu’une sélection de nos productions luxe et nature — un aperçu fidèle de l’esthétique que nous apporterons à SR Flowers dès la semaine prochaine."},
-  ctaShop:{he:"לצפייה בצילומי החנות שלכם",fr:"Voir les images de votre boutique"},
+  lead:{he:"אחרי הביקור אצלכם בחנות והשיחה החמה, ריכזתי עבורכם במקום אחד את הצילומים האמיתיים מהחנות שלכם לצד מבחר עבודות יוקרה וטבע של הסטודיו — כדי שתתרשמו מהרמה, מהתאורה ומהקצב שאביא לצילומי הזרים של SR Flowers כבר מהשבוע הבא.",fr:"Suite à ma visite dans votre boutique et à notre échange chaleureux, j’ai réuni ici les vraies images tournées chez vous ainsi qu’une sélection de nos productions luxe et nature — un aperçu fidèle de l’esthétique que nous apporterons à SR Flowers dès la semaine prochaine."},
+  ctaShop:{he:"לצפייה ב-5 סרטוני הקמפיין שלכם",fr:"Découvrir vos 5 films publicitaires"},
+  ads5Kicker:{he:"SR FLOWERS · 5 סרטוני קמפיין חדשים",fr:"SR FLOWERS · 5 FILMS CAMPAGNE SUR-MESURE"},
+  ads5Title:{he:"סרטוני הקמפיין · 5 תסריטים מותאמים אישית (עברית · צרפתית · אנגלית)",fr:"Cinéma Campagne · 5 Scénarios Sur-Mesure (Hébreu · Français · Anglais)"},
+  ads5Desc:{he:"חמישה סרטוני רילס אנכיים בקצב קולנועי עם קריינות אנושית חמה, מוזיקה מקורית וצילומים מתוך החנות — מוכנים לקידום אורגני וממומן באינסטגרם ובפייסבוק.",fr:"Cinq Reels verticaux combinant scènes réalistes, vraies images de votre boutique à Bat Yam, voix studio chaleureuses et musique acoustique."},
+  a3Tag:{he:"עברית #1 · שבת וחג",fr:"HÉBREU #1 · CHABBAT"},
+  a3Title:{he:"פרחי שבת וחג בשזירה אישית",fr:"Fleurs de Chabbat & Fêtes"},
+  a3Desc:{he:"כניסה מזמינה לחנות ביום שישי בבוקר, בחירת פרחים טריים ועריכת שולחן שבת מואר עם פמוטי כסף וזר עשיר.",fr:"Arrivée chaleureuse en boutique le vendredi matin et mise en scène lumineuse sur la table de Chabbat."},
+  a4Tag:{he:"עברית #2 · זרי כלה ואירועים",fr:"HÉBREU #2 · MARIAGE & ÉMOTION"},
+  a4Title:{he:"אירועי בוטיק, מתנות וזרי כלה",fr:"Surprise Romantique & Mariage"},
+  a4Desc:{he:"הפתעה רומנטית מרגשת עם זר ורדים בגווני ורוד ולילך, בשילוב עגלת הפרחים הלבנה של החנות בבת ים.",fr:"Cadeau romantique tout en émotion avec bouquet rose-lilas et la charrette blanche de la boutique."},
+  a5Tag:{he:"עברית #3 · עיצוב ומשלוח",fr:"HÉBREU #3 · DESIGN & EXPRESS"},
+  a5Title:{he:"עיצוב הבית והמשרד · משלוח מהיר",fr:"Orchidées Prestige & Livraison"},
+  a5Desc:{he:"סחלבים לבנים מרהיבים ועציצי קרמיקה מעוצבים למשרדים במתחם אפטאון ולבתים פרטיים, באיסוף עצמי או במשלוח מהיר.",fr:"Orchidées blanches et céramiques artisanales pour les bureaux Uptown Bat Yam et intérieurs raffinés."},
+  a1Tag:{he:"FRANÇAIS · BOUTIQUE",fr:"FRANÇAIS · BOUTIQUE"},
+  a1Title:{he:"L’Art Floral & Chabbat",fr:"L’Art Floral & Chabbat"},
+  a1Desc:{he:"פנייה ישירה לקהילה הצרפתית בבת ים ובתל אביב: ביקור אלגנטי בחנות, סחלבים לבנים וזרי אירוח לשבת.",fr:"Visite raffinée en boutique pour la clientèle francophone de Bat Yam et Tel Aviv."},
+  a2Tag:{he:"ENGLISH · VIP DELIVERY",fr:"ENGLISH · VIP DELIVERY"},
+  a2Title:{he:"VIP Gift & Same-Day Delivery",fr:"VIP Gift & Same-Day Delivery"},
+  a2Desc:{he:"מיועד למשפחות מחו״ל ולתושבים דוברי אנגלית השולחים זר יוקרתי עם שליח עד הדלת בבת ים ובגוש דן.",fr:"Idéal pour la clientèle internationale commandant à distance un bouquet livré le jour même."},
   ctaDemo:{he:"להדגמת הזמנת זר בוואטסאפ",fr:"Tester la démo de commande WhatsApp"},
   heroBadge:{he:"זר אמיתי מהחנות · SR Flowers, בת ים",fr:"Vrai bouquet de la boutique · SR Flowers, Bat Yam"},
   shopKicker:{he:"צולם בחנות שלכם · בת ים",fr:"Tourné dans votre boutique · Bat Yam"},
@@ -601,12 +710,12 @@ const tr={
   p1Title:{he:"לפחות 3 סרטונים חדשים בכל שבוע",fr:"Au moins 3 nouvelles vidéos chaque semaine"},
   p1Desc:{he:"צילום ועריכה מוקפדים לאינסטגרם (רילס) ולטיקטוק — עם הפרחים, השזירה והאווירה האמיתית של החנות.",fr:"Tournage et montage soignés pour Instagram (Reels) et TikTok — mettant en scène vos vraies fleurs et votre savoir-faire."},
   p2Title:{he:"שיווק אורגני עקבי לשבת, למתנות ולאירועים",fr:"Rayonnement organique pour Chabbat, cadeaux et événements"},
-  p2Desc:{he:"נוכחות רציפה שמבליטה זרי שבת, זרי כלה, סחלבים וסידורי אירועים, ומזמינה פנייה ישירה אליכם בוואטסאפ ובטלפון.",fr:"Une mise en valeur régulière de vos bouquets de Chabbat, mariages, orchidées et réceptions, tournée vers la commande directe sur WhatsApp."},
+  p2Desc:{he:"נוכחות רציפה שמבליטה זרי שבת, זרי כלה, סחלבים וסידורי פרחים לאירועים, ומזמינה פנייה ישירה אליכם בוואטסאפ ובטלפון.",fr:"Une mise en valeur régulière de vos bouquets de Chabbat, mariages, orchidées et réceptions, tournée vers la commande directe sur WhatsApp."},
   p3Title:{he:"אישור מלא שלכם ואפשרות להתרחב",fr:"Votre validation avant tout et évolution à votre rythme"},
   p3Desc:{he:"שום תוכן לא עולה בלי אישור שלכם מראש — ובהמשך, כשתרצו, ניתן לשלב גם קידום ממומן ממוקד לבת ים, לחולון ולאזור המרכז.",fr:"Aucune publication sans votre accord préalable — avec la possibilité d’ajouter ensuite des campagnes ciblées sur Bat Yam, Holon et le Centre."},
   studioKicker:{he:"מבחר עבודות הסטודיו · ללא פשרות",fr:"Sélection DreamNova Studio · Zéro compromis"},
   studioTitle:{he:"דיוק בפרטים הקטנים, אור וטבע",fr:"Précision du détail, lumière et nature"},
-  studioDesc:{he:"ארבע הפקות נבחרות של DreamNova Studio בתחומי היוקרה, הצמחייה והגינון — שמדגימות את רמת המאקרו, התאורה ותנועת המצלמה שאביא לזרים של SR Flowers.",fr:"Quatre productions choisies dans l’univers du luxe et du paysage — illustrant la maîtrise macro, la lumière et la fluidité que nous dédierons aux bouquets de SR Flowers."},
+  studioDesc:{he:"ארבע הפקות נבחרות של DreamNova Studio בתחומי היוקרה, הצמחייה והגינון — שמדגימות את רמת המאקרו, התאורה ותנועת המצלמה שאביא לצילומי הזרים של SR Flowers.",fr:"Quatre productions choisies dans l’univers du luxe et du paysage — illustrant la maîtrise macro, la lumière et la fluidité que nous dédierons aux bouquets de SR Flowers."},
   r0Tag:{he:"תכשיטי יוקרה · מאקרו",fr:"Haute joaillerie · Macro"},
   r0Title:{he:"אור, עומק וברק",fr:"Lumière, relief et éclat"},
   r0Desc:{he:"תקריב נקי שמבליט את היופי הטבעי של כל פרט — בדיוק כפי שאצלם את הטל ואת עלי הכותרת.",fr:"Un gros plan cristallin qui sublime chaque détail — l’exact regard posé sur vos pétales."},
@@ -623,7 +732,7 @@ const tr={
   bonusTitle:{he:"הדגמה חיה: עמוד אישי להזמנת זרים בוואטסאפ",fr:"Démo interactive : votre mini-page de commande WhatsApp"},
   bonusDesc:{he:"הכנתי לכם גם הדגמה אינטראקטיבית של עמוד החנות, שבו הלקוחות בוחרים אירוע, סגנון, גוונים ומועד איסוף — ומקבלים הודעה מסודרת לשליחה אליכם בוואטסאפ.",fr:"Découvrez également l’aperçu interactif permettant à vos clients de choisir occasion, style, couleurs et retrait avant de vous écrire sur WhatsApp."},
   bonusBtn:{he:"לפתיחת ההדגמה האינטראקטיבית",fr:"Ouvrir la démo interactive"},
-  endTitle:{he:"רונן ושושנה — שמח מאוד להתחיל יחד",fr:"Ronen & Shoshana — ravi de démarrer ensemble"},
+  endTitle:{he:"רונן ושושנה — שמח מאוד לצאת לדרך יחד",fr:"Ronen & Shoshana — ravi de démarrer ensemble"},
   endDesc:{he:"מוזמנים לצפות בצילומים ולשתף אותי בוואטסאפ בכל מחשבה או רעיון לקראת תחילת הצילומים בשבוע הבא.",fr:"Découvrez ces images et écrivez-moi sur WhatsApp pour toute idée avant nos premiers tournages la semaine prochaine."},
   endBtn:{he:"לשיחה איתי בוואטסאפ",fr:"M’écrire sur WhatsApp"},
   top:{he:"חזרה לראש העמוד ↑",fr:"Retour en haut ↑"}
@@ -655,8 +764,9 @@ boxes.forEach(bx=>{
         other.classList.remove('playing');
       }
     });
+    if(v.dataset.unmute==='1')v.muted=false;
     v.controls=true;bx.classList.add('playing');
-    v.play().catch(()=>{});
+    v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
   };
   v.addEventListener('pause',()=>{if(v.currentTime===0||v.ended){v.controls=false;bx.classList.remove('playing')}});
 });
